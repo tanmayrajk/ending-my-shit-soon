@@ -1,0 +1,96 @@
+[gd_scene format=3 uid="uid://tqygiekq5l57"]
+
+[ext_resource type="PackedScene" uid="uid://dtyu7md87luqf" path="res://scenes/player.tscn" id="1_o5qli"]
+[ext_resource type="Texture2D" uid="uid://dnodxpviqtbpk" path="res://Gravel015_4K_Color.jpg" id="1_sugp2"]
+[ext_resource type="Texture2D" uid="uid://bgsffb3bj6dhd" path="res://Gravel015_4K_NormalDX.jpg" id="2_jyhfs"]
+[ext_resource type="Texture2D" uid="uid://bod88uxo45hs5" path="res://Grass001_4K_Color.jpg" id="2_sugp2"]
+[ext_resource type="Texture2D" uid="uid://bstk1o2hjxo6h" path="res://Grass001_4K_NormalDX.jpg" id="3_jyhfs"]
+
+[sub_resource type="Gradient" id="Gradient_o5qli"]
+offsets = PackedFloat32Array(0.2, 1)
+colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 1)
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_0wfyh"]
+noise_type = 2
+frequency = 0.03
+cellular_jitter = 3.0
+cellular_return_type = 0
+domain_warp_enabled = true
+domain_warp_type = 1
+domain_warp_amplitude = 50.0
+domain_warp_fractal_type = 2
+domain_warp_fractal_lacunarity = 1.5
+domain_warp_fractal_gain = 1.0
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_sugp2"]
+noise = SubResource("FastNoiseLite_0wfyh")
+color_ramp = SubResource("Gradient_o5qli")
+seamless = true
+
+[sub_resource type="Terrain3DMaterial" id="Terrain3DMaterial_jyhfs"]
+_shader_parameters = {
+&"bias_distance": 512.0,
+&"blend_sharpness": 0.5,
+&"depth_blur": 0.0,
+&"enable_macro_variation": true,
+&"enable_projection": true,
+&"flat_terrain_normals": false,
+&"macro_variation1": Color(1, 1, 1, 1),
+&"macro_variation2": Color(1, 1, 1, 1),
+&"macro_variation_slope": 0.333,
+&"mipmap_bias": 1.0,
+&"noise1_angle": 0.0,
+&"noise1_offset": Vector2(0.5, 0.5),
+&"noise1_scale": 0.04,
+&"noise2_scale": 0.076,
+&"noise_texture": SubResource("NoiseTexture2D_sugp2"),
+&"projection_threshold": 0.8
+}
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_tbgi4"]
+transparency = 4
+cull_mode = 2
+vertex_color_use_as_albedo = true
+backlight_enabled = true
+backlight = Color(0.5, 0.5, 0.5, 1)
+distance_fade_mode = 1
+distance_fade_min_distance = 128.0
+distance_fade_max_distance = 96.0
+
+[sub_resource type="Terrain3DMeshAsset" id="Terrain3DMeshAsset_tefeu"]
+generated_type = 1
+height_offset = 0.5
+material_override = SubResource("StandardMaterial3D_tbgi4")
+last_lod = 0
+last_shadow_lod = 0
+lod0_range = 128.0
+
+[sub_resource type="Terrain3DTextureAsset" id="Terrain3DTextureAsset_tbgi4"]
+name = "Gravel015_4K_Color"
+albedo_texture = ExtResource("1_sugp2")
+normal_texture = ExtResource("2_jyhfs")
+
+[sub_resource type="Terrain3DTextureAsset" id="Terrain3DTextureAsset_tefeu"]
+name = "Gravel015_4K_Color"
+id = 1
+albedo_texture = ExtResource("2_sugp2")
+normal_texture = ExtResource("3_jyhfs")
+
+[sub_resource type="Terrain3DAssets" id="Terrain3DAssets_o6xl0"]
+mesh_list = Array[Terrain3DMeshAsset]([SubResource("Terrain3DMeshAsset_tefeu")])
+texture_list = Array[Terrain3DTextureAsset]([SubResource("Terrain3DTextureAsset_tbgi4"), SubResource("Terrain3DTextureAsset_tefeu")])
+
+[node name="main" type="Node3D" unique_id=1920603588]
+
+[node name="Terrain3D" type="Terrain3D" parent="." unique_id=1228765978]
+data_directory = "res://"
+material = SubResource("Terrain3DMaterial_jyhfs")
+assets = SubResource("Terrain3DAssets_o6xl0")
+top_level = true
+metadata/_edit_lock_ = true
+
+[node name="player" parent="." unique_id=978777105 instance=ExtResource("1_o5qli")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 134.52359, 12.378151, 208.04623)
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1205192375]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 19.440865, 0)
